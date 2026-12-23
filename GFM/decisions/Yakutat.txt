@@ -5549,39 +5549,6 @@ political_decisions = {
 		ai_will_do = { factor = 1 }
     }
 
-	spa_constitution_1837 = {
-		picture = spa_constitution_1837
-        potential = {
-			year = 1837
-            tag = SPA
-			has_country_flag = 1812_constitution_reinst
-			NOT = { has_country_flag = spa_1837_constitution }
-        }
-
-        allow = {
-			war = no
-		}
-
-
-        effect = {
-            set_country_flag = spa_1837_constitution
-            political_reform = wealth_weighted_voting
-            political_reform = appointed
-            political_reform = jefferson_method
-            political_reform = state_controlled
-            political_reform = gerrymandering
-			government = hms_government
-            prestige = 5
-            any_pop = {
-                consciousness = 2
-            }
-        }
-
-        ai_will_do = {
-            factor = 1
-        }
-    }
-
 	claim_historic_lanfang = {
 		picture = historic_lanfang_map
 		potential = {
@@ -6462,15 +6429,12 @@ political_decisions = {
             is_vassal = no
             is_disarmed = no
             war_policy = jingoism
-            UOR = {
-                all_core = { owned_by = UOR }
-            }
+            UOR = { all_core = { owned_by = UOR } }
             war = no
 			PAC = { exists = no }
         }
 
         effect = {
-            set_global_flag = create_pacifica_uor
             prestige = 10
 			change_tag = PAC
             5 = { add_core = PAC }
@@ -6510,6 +6474,7 @@ political_decisions = {
 			2141 = { add_core = PAC }
 			4059 = { add_core = PAC }
 			2157 = { add_core = PAC }
+			UOR = { set_country_flag = create_pacifica_uor }
         }
 
         ai_will_do = {
@@ -13727,10 +13692,7 @@ political_decisions = {
 			tag = TUR
 			any_neighbor_country = {
 				primary_culture = kurdish
-				OR = {
-					vassal_of = TUR
-					overlord = { vassal_of = TUR }
-				}
+				OR = { vassal_of = TUR overlord = { vassal_of = TUR } }
 				war = no
 			}
 			NOT = { has_global_flag = centralize_kurdistan }
@@ -13745,23 +13707,10 @@ political_decisions = {
 
         effect = {
             set_global_flag = centralize_kurdistan
-			prestige = 2
-            random_owned = {
-                limit = {
-                    owner = {
-						ai = no
-                    }
-                }
-				treasury = -40000
-            }
-			any_country = {
-				limit = { vassal_of = THIS primary_culture = kurdish }
-				any_owned = { secede_province = THIS }
-			}
-			any_country = {
-				limit = { vassal_of = BHT BHT = { vassal_of = THIS } primary_culture = kurdish }
-				any_owned = { secede_province = THIS }
-			}
+            random_owned = { limit = { owner = { ai = no } } treasury = -40000 }
+			any_country = { limit = { vassal_of = TUR primary_culture = kurdish } annex_to = TUR any_owned = { secede_province = THIS } }
+			any_country = { limit = { vassal_of = BHT BHT = { vassal_of = THIS } primary_culture = kurdish } annex_to = TUR any_owned = { secede_province = THIS } }
+			any_country = { limit = { in_sphere = TUR primary_culture = kurdish ai = yes } annex_to = TUR any_owned = { secede_province = THIS } }
         }
         ai_will_do = { factor = 1 }
     }
@@ -13808,14 +13757,7 @@ political_decisions = {
         effect = {
             set_global_flag = form_iraq
 			prestige = 5
-            random_owned = {
-                limit = {
-                    owner = {
-						ai = no
-                    }
-                }
-				treasury = -40000
-            }
+            random_owned = { limit = { owner = { ai = no } } treasury = -40000 }
 			change_tag = IRQ
 			3292 = { add_core = IRQ }
 			934 = { add_core = IRQ }
@@ -14012,6 +13954,7 @@ political_decisions = {
         }
         ai_will_do = { factor = 1 }
     }
+	
     start_the_trolling_paa = { #hey brazil could you let me live I have bribes
         picture = parawantsyou
         potential = {
@@ -15469,21 +15412,16 @@ political_decisions = {
 				AND = { prestige = 50 NOT = { average_militancy = 2 } }
 				romanticism = 1
 			}
-			NOT = {
-				government = fascist_dictatorship
-				government = presidential_dictatorship
-			}
-            NOT = { religious_policy = moralism }
+			NOT = { government = fascist_dictatorship government = presidential_dictatorship religious_policy = moralism }
         }
 
         effect = {
             set_global_flag = irq_accept_lurish
 			prestige = 5
 			add_accepted_culture = lurish
-			random_owned = { limit = { owner = { has_global_flag = global_mc_setup_complete } }
-				owner = {
-					CLN = { country_event = 768864323 }
-				}
+			random_owned = { 
+				limit = { owner = { has_global_flag = global_mc_setup_complete } }
+				owner = { CLN = { country_event = 768864323 } }
 			}
         }
         ai_will_do = { factor = 1 }
@@ -15508,10 +15446,7 @@ political_decisions = {
 				AND = { prestige = 100 NOT = { average_militancy = 2 } }
 				AND = { realism = 1 rank = 20 }
 			}
-			NOT = {
-				government = fascist_dictatorship
-				government = presidential_dictatorship
-			}
+			NOT = { government = fascist_dictatorship government = presidential_dictatorship }
 			has_country_flag = secularized_muslim_society
         }
 
@@ -15527,10 +15462,7 @@ political_decisions = {
         picture = greater_syria
         potential = {
 			OR = { tag = SYR tag = JZR }
-            OR = {
-				any_owned_province = { culture = syriac }
-				any_owned_province = { culture = assyrian }
-			}
+            OR = { any_owned_province = { culture = syriac } any_owned_province = { culture = assyrian } }
 			NOT = { has_country_flag = syr_accept_syriac }
         }
 
@@ -15544,19 +15476,13 @@ political_decisions = {
 				AND = { prestige = 100 NOT = { average_militancy = 2 } }
 				AND = { realism = 1 rank = 20 }
 			}
-			NOT = {
-				government = fascist_dictatorship
-				government = presidential_dictatorship
-			}
+			NOT = { government = fascist_dictatorship government = presidential_dictatorship }
 			has_country_flag = secularized_muslim_society
-            OR = {
-				any_owned_province = { culture = syriac }
-				any_owned_province = { culture = assyrian }
-			}
+            OR = { any_owned_province = { culture = syriac } any_owned_province = { culture = assyrian } }
         }
 
         effect = {
-            set_global_flag = syr_accept_syriac
+            set_country_flag = syr_accept_syriac
 			prestige = 5
 			add_accepted_culture = assyrian
 			add_accepted_culture = syriac
@@ -15581,10 +15507,7 @@ political_decisions = {
 				AND = { centralization = federalism rank = 8 }
 				AND = { prestige = 150 NOT = { average_militancy = 1 } }
 			}
-			NOT = {
-				government = fascist_dictatorship
-				government = presidential_dictatorship
-			}
+			NOT = { government = fascist_dictatorship government = presidential_dictatorship }
         }
 
         effect = {
@@ -16242,7 +16165,7 @@ political_decisions = {
 			has_global_flag = eighteenthirty_startdate
 			NOT = { war_with = YEM }
 			NOT = { owns = 1412 }
-			NOT = { has_global_flag = euphrates_expedition }
+			NOT = { has_country_flag = euphrates_expedition }
         }
 
         allow = {
@@ -16257,7 +16180,7 @@ political_decisions = {
         }
 
         effect = {
-			set_global_flag = euphrates_expedition
+			set_country_flag = euphrates_expedition
             random_owned = {
                 limit = {
                     owner = {
@@ -16376,7 +16299,6 @@ political_decisions = {
 			ai = no
 			tag = HAI
 			has_country_modifier = austerity
-			NOT = { has_country_flag = unpaid_debts }
 			NOT = { has_global_flag = negotiate_debt_france }
         }
 
@@ -16399,10 +16321,7 @@ political_decisions = {
 			primary_culture = french
 			capital = 425
 			rank = 8
-			HAI = {
-				has_country_modifier = austerity
-				NOT = { has_country_flag = unpaid_debts }
-			}
+			HAI = { has_country_modifier = austerity }
 			NOT = { has_global_flag = negotiate_debt_france }
         }
 
@@ -16582,15 +16501,15 @@ political_decisions = {
 	centralize_basra = {
         picture = basra
         potential = {
-			tag = TUR
-			MKN = { owns = 3407 vassal_of = TUR }
-			NOT = { has_global_flag = centralize_basra }
+			OR = { tag = TUR tag = IRQ }
+			owns = 930
+			MKN = { owns = 3407 vassal_of = THIS }
+			NOT = { has_country_flag = centralize_basra }
         }
 
         allow = {
 			war = no
 			is_vassal = no
-			owns = 930
 			OR = {
 				year = 1856
 				owns = 3999
@@ -16603,7 +16522,8 @@ political_decisions = {
         }
 
         effect = {
-			set_global_flag = centralize_basra
+			IRQ = { set_country_flag = centralize_basra }
+			TUR = { set_country_flag = centralize_basra }
             random_owned = {
                 limit = {
                     owner = {
@@ -16613,19 +16533,11 @@ political_decisions = {
 				treasury = -20000
             }
             random_owned = {
-                limit = {
-                    owner = { MKN = {
-						owns = 3989
-                    } }
-                }
+                limit = { owned_by = TUR }
 				MKN = { country_event = 18482650 }
             }
             random_owned = {
-                limit = {
-                    owner = { MKN = {
-						NOT = { owns = 3989 }
-                    } }
-                }
+                limit = { owned_by = IRQ }
 				MKN = { country_event = 184826501 }
             }
 		}
@@ -16701,29 +16613,12 @@ political_decisions = {
 
         effect = {
 			set_global_flag = abu_arish_asir_murder
+            random_owned = { limit = { owner = { ASI = { vassal_of = TUR } TSI = { vassal_of = TUR } } } TSI = { country_event = 18482653 } }
             random_owned = {
-                limit = {
-                    owner = {
-						ASI = { vassal_of = TUR }
-						TSI = { vassal_of = TUR }
-                    }
-                }
-				TSI = { country_event = 18482653 }
+            random_owned = {
+				limit = { owner = { NOT = { ASI = { vassal_of = TUR } } NOT = { TSI = { vassal_of = TUR } } } }
+				owner = { war = { target = TSI attacker_goal = { casus_belli = conquest_any } defender_goal = { casus_belli = humiliate_no_infamy } call_ally = no } }
             }
-            random_owned = {
-                limit = {
-                    owner = {
-						NOT = { ASI = { vassal_of = TUR } }
-						NOT = { TSI = { vassal_of = TUR } }
-                    }
-                } owner = {
-				war = {
-					target = TSI
-					attacker_goal = { casus_belli = conquest_any }
-					defender_goal = { casus_belli = humiliate_no_infamy }
-					call_ally = no
-				}
-            } }
 		}
         ai_will_do = {
             factor = 1

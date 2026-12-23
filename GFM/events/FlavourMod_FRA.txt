@@ -618,7 +618,7 @@ country_event = {
 
 	trigger = {
 		has_country_flag = enacted_french_schooling
-		capital = 425
+		OR = { capital = 425 capital = 458 }
 		primary_culture = french
 		is_greater_power = yes
 		any_owned_province = {
@@ -633,7 +633,16 @@ country_event = {
 		name = "EVT146198OPTA"
 		any_owned = {
 			limit = { is_core = WLL }
-			remove_core = WLL
+            add_province_modifier = {
+                name = french_cultural_unity
+                duration = -1
+            }
+		}
+		random_owned = {
+			limit = {
+				BEL = { exists = no primary_culture = wallonian }
+			}
+			BEL = { primary_culture = french add_accepted_culture = wallonian }
 		}
 	}
 }

@@ -2857,7 +2857,10 @@ country_event = {
         name = "We will deal with them §RGain 1 infamy§W"
 		prestige = 2.5
 		badboy = 1
-		1425 = { secede_province = THIS life_rating = 11 add_province_modifier = { name = colonial_chaos duration = 1150 } }
+		1425 = { secede_province = THIS }
+		1425 = { secede_province = UTI }
+		inherit = UTI
+		1425 = { life_rating = 11 add_province_modifier = { name = colonial_chaos duration = 1150 } }
 		SUL = { country_event = { id = 801064 days = 1 } }
         ai_chance = { factor = 1 }
     }
@@ -2953,7 +2956,7 @@ country_event = {
 	is_triggered_only = yes
 
     option = {
-        name = "We better act lest the British do it first §RGain 4 infamy§W"
+        name = "We better act lest the British do it first §RGain 2.5 infamy§W"
 		badboy = 2.5
 		war = {
 			target = FROM

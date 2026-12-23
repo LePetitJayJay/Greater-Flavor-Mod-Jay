@@ -471,7 +471,7 @@ country_event = {
 	is_triggered_only = yes
 
 	option = {
-		name = "We only aim to take South Sakhalin, the Kurils and Chinese or Korean lands."
+		name = "We only aim to take the Russian Far Eastern islands and any Chinese or Korean territory."
 		prestige = 20
 		add_country_modifier = { name = mantetsu_jap duration = 9125 }
 		set_global_flag = mantetsu_established
@@ -480,7 +480,7 @@ country_event = {
 	}
 
 	option = {
-		name = "Sakhalin, the Kurils, Vladivostok, Kamchatka and Chinese or Korean lands. §RGain 5 infamy§W"
+		name = "The Far Eastern islands, Outer Manchuria, Kamchatka, and any Chinese or Korean territory. §RGain 5 infamy§W"
 		badboy = 5
 		prestige = 25
 		RUS = { country_event = 784528 }
@@ -510,7 +510,7 @@ country_event = {
 	}
 
 	option = {
-		name = "Russia shall no longer have a presence in East Asia nor the Pacific. §RGain 15 infamy§W"
+		name = "Russia shall no longer have a presence in the Far East nor the Pacific. §RGain 15 infamy§W"
 		prestige = 40
 		badboy = 15
 		add_country_modifier = { name = mantetsu_jap duration = 9125 }
@@ -801,7 +801,7 @@ country_event = {
 	}
 
 	option = {
-		name = "All of the above and any Chinese and Korean territory. §RGain 15 infamy§W"
+		name = "All of the above and any Chinese or Korean territory. §RGain 15 infamy§W"
 		prestige = 30
 		badboy = 15
 		any_country = {
@@ -839,6 +839,7 @@ country_event = {
 		any_owned = {
 			limit = {
 				OR = {
+					province_id = 4233
 					province_id = 1642
 					province_id = 1643
 					province_id = 1644
@@ -880,6 +881,7 @@ country_event = {
 		any_owned = {
 			limit = {
 				OR = {
+					province_id = 4233
 					province_id = 1642
 					province_id = 1643
 					province_id = 1644
@@ -934,6 +936,7 @@ country_event = {
 		any_owned = {
 			limit = {
 				OR = {
+					province_id = 4233
 					province_id = 1642
 					province_id = 1643
 					province_id = 1644

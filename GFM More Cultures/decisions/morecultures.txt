@@ -2,9 +2,12 @@ political_decisions = {
     claim_galicia = {
         picture = claim_the_galician_region
         potential = {
-            is_culture_group = gallaecian_asturleonense 
-			any_owned_province = { is_core = THIS any_neighbor_province = { region = SPA_474 } }
-            NOT = { tag = GLC has_global_flag = claim_galicia }
+            is_culture_group = gallaecian_asturleonense
+			OR = {
+                any_owned_province = { is_core = THIS any_neighbor_province = { region = SPA_474 } }
+                AND = { 474 = { owned_by = THIS } NOT = { accepted_culture = galician } }
+            }
+            NOT = { tag = GLC has_global_flag = claim_galicia has_country_flag = portuguese_union }
         }
 
         allow = {
@@ -32,7 +35,10 @@ political_decisions = {
         }
 
         effect = {
-            badboy = 5
+            random_owned = {
+                limit = { 474 = { NOT = { is_core = THIS } } }
+                owner = { badboy = 5 }
+            }
             SPA_474 = { add_core = THIS }
             add_accepted_culture = galician
 			add_accepted_culture = eonaviego
@@ -86,8 +92,6 @@ political_decisions = {
 			add_accepted_culture = catalan
 			add_accepted_culture = galician
 			add_accepted_culture = aragonese
-			add_accepted_culture = asturleonese
-			add_accepted_culture = estremenu
 			add_accepted_culture = fala_xalima
 			add_accepted_culture = eonaviego
 			political_reform = regionalism
@@ -133,7 +137,7 @@ political_decisions = {
 		potential = {
 			ai = no
 			OR = {
-				tag = SPC 
+				tag = SPC
 				AND = {
 					tag = IBR
 					has_country_flag = carlist_ibr
@@ -214,71 +218,6 @@ political_decisions = {
 		}
 	}
 
-	spa_accept_minorities = {
-        picture = spanish_republic
-        potential = {
-            tag = SPA
-			NOT = { accepted_culture = catalan }
-        }
-
-        allow = {
-			OR = {
-				government = radical_republic
-				government = democracy
-				government = proletarian_dictatorship
-				AND = {
-					government = hms_government
-					political_parties = secret_ballots
-					upper_house_composition = population_equal_weight
-					trade_unions = all_trade_unions
-					vote_franschise = universal_voting
-					voting_system = proportional_representation
-					public_meetings = yes_meeting
-					slavery = no_slavery
-					press_rights = free_press
-				}
-			}
-			OR = {
-				AND = {
-					ruling_party_ideology = radical
-					NOT = { year = 1903 }
-				}
-				ruling_party_ideology = socialist
-				ruling_party_ideology = communist
-			}
-			citizens_rights = all_voting_pops
-			NOT = { war_exhaustion = 1 }
-			war = no
-        }
-
-        effect = {
-			clr_country_flag = stay_regionalist
-			set_country_flag = stay_federalist
-			political_reform = federalism
-			add_accepted_culture = catalan
-			add_accepted_culture = basque
-			add_accepted_culture = galician
-			add_accepted_culture = aragonese
-			add_accepted_culture = asturleonese
-			add_accepted_culture = estremenu
-			add_accepted_culture = fala_xalima
-			add_accepted_culture = eonaviego
-			any_pop = {
-				limit = {
-					is_accepted_culture = yes
-					location = { is_core = SPA }
-				}
-				militancy = -6
-				consciousness = -8
-			}
-			any_pop = {
-				limit = {
-					is_primary_culture = yes
-				}
-				consciousness = 4
-			}
-        }
-    }
     accept_ugrians = {
         picture = embrace_minority
         potential = {
@@ -1109,6 +1048,141 @@ political_decisions = {
 
         ai_will_do = { factor = 1 }
     }
+
+    fra_arab_union = {
+        picture = ismael_urbain
+        potential = {
+            tag = FRA
+            is_greater_power = yes
+            OR = { government = absolute_empire government = semi_constitutional_empire government = constitutional_empire }
+			has_country_flag = neo_arabism
+            NOT = { exists = ARU has_global_flag = arab_call_to_union has_country_flag = arab_kingdom }
+        }
+
+        allow = {
+            war = no
+            MOR = { all_core = { OR = { owned_by = THIS empty = yes owner = { in_sphere = FRA OR = { is_vassal = no vassal_of = FRA } } } } }
+            ALD = { all_core = { OR = { owned_by = THIS empty = yes owner = { in_sphere = FRA OR = { is_vassal = no vassal_of = FRA } } } } }
+            TUN = { all_core = { OR = { owned_by = THIS empty = yes owner = { in_sphere = FRA OR = { is_vassal = no vassal_of = FRA } } } } }
+            TRI = { all_core = { OR = { owned_by = THIS empty = yes owner = { in_sphere = FRA OR = { is_vassal = no vassal_of = FRA } } } } }
+            CYR = { all_core = { OR = { owned_by = THIS empty = yes owner = { in_sphere = FRA OR = { is_vassal = no vassal_of = FRA } } } } }
+            EGY = { all_core = { OR = { owned_by = THIS empty = yes owner = { in_sphere = FRA OR = { is_vassal = no vassal_of = FRA } } } } }
+            SYR = { all_core = { OR = { owned_by = THIS empty = yes owner = { in_sphere = FRA OR = { is_vassal = no vassal_of = FRA } } } } }
+            PLS = { all_core = { OR = { owned_by = THIS empty = yes owner = { in_sphere = FRA OR = { is_vassal = no vassal_of = FRA } } } } }
+            IRQ = { all_core = { OR = { owned_by = THIS empty = yes owner = { in_sphere = FRA OR = { is_vassal = no vassal_of = FRA } } } } }
+            JZR = { all_core = { OR = { owned_by = THIS empty = yes owner = { in_sphere = FRA OR = { is_vassal = no vassal_of = FRA } } } } }
+			SUD = { all_core = { OR = { owned_by = THIS empty = yes owner = { in_sphere = FRA OR = { is_vassal = no vassal_of = FRA } } } } }
+            NOT = { has_country_modifier = recently_lost_war }
+        }
+
+        effect = {
+            set_global_flag = arab_call_to_union
+            set_country_flag = arab_kingdom
+            set_country_flag = organize_algeria_1848
+            set_global_flag = frenchie_algeria_reclaimed
+            prestige = 20
+            random_owned = { limit = { 1700 = { is_core = FRA } } owner = { badboy = 7.5 } }
+            random_owned = { limit = { NOT = { 1700 = { is_core = FRA } } } owner = { badboy = 15 } }
+            MOR = { all_core = { add_core = ARU } }
+            ALD = { all_core = { add_core = ARU remove_core = FRA } }
+            TUN = { all_core = { add_core = ARU } }
+            TRI = { all_core = { add_core = ARU } }
+            CYR = { all_core = { add_core = ARU } }
+            EGY = { all_core = { add_core = ARU } }
+            SYR = { all_core = { add_core = ARU } }
+            PLS = { all_core = { add_core = ARU } }
+            IRQ = { all_core = { add_core = ARU } }
+            LBN = { all_core = { add_core = ARU } }
+            JZR = { all_core = { add_core = ARU } }
+			SUD = { all_core = { add_core = ARU } }
+            TUR_894 = { remove_core = ARU }
+            EGY_843 = { remove_core = ARU }
+            any_country = {
+                limit = { OR = { tag = LBN is_culture_group = arab } NOT = { tag = BSR tag = KGN tag = QSM tag = WSA tag = KHT } in_sphere = FRA ai = yes }
+                annex_to = THIS
+            }
+            any_country = {
+                limit = { any_owned_province = { is_core = ARU } in_sphere = FRA ai = yes }
+                any_owned = { limit = { is_core = ARU } secede_province = THIS }
+            }
+            any_country = {
+                limit = {
+                    OR = {
+                        primary_culture = mashriqi
+                        primary_culture = bedouin
+                        primary_culture = maghrebi
+			    		tag = LBN
+                    }
+                    NOT = {
+			    		tag = BSR
+			    		tag = KGN
+			    		tag = QSM
+			    		tag = WSA
+                        tag = KHT
+			    	}
+                }
+                all_core = {
+                    limit = {
+			    		NOT = {
+			    			province_id = 2640
+			    			province_id = 2063
+			    			province_id = 3970
+			    			province_id = 2039
+			    			province_id = 3877
+			    			province_id = 2038
+			    			province_id = 3875
+			    			province_id = 2037
+			    			province_id = 3872
+			    			province_id = 2048
+			    			is_core = MZR
+			    		}
+			    	}
+                    add_core = ARU
+                }
+            }
+            any_owned = { limit = { is_core = ARU NOT = { province_id = 1755 } } secede_province = ARU }
+            ARU = { capital = 1700 }
+            create_vassal = ARU
+            create_alliance = ARU
+            diplomatic_influence = { who = ARU value = 400 }
+            ARU = { 
+                government = colonial_company_2
+                add_accepted_culture = french
+                set_country_flag = french_accepted
+                civilized = yes
+                add_accepted_culture = mashriqi
+                add_accepted_culture = misri
+                add_accepted_culture = bedouin
+		        add_accepted_culture = zenaga
+		        add_accepted_culture = east_zenati
+		        add_accepted_culture = siwi
+		        add_accepted_culture = mzab_wargia
+		        add_accepted_culture = shawiya
+		        add_accepted_culture = kabyle
+		        add_accepted_culture = shenwa
+		        add_accepted_culture = shilha
+		        add_accepted_culture = senhaja
+		        add_accepted_culture = tamaziyt
+		        add_accepted_culture = ayt
+		        add_accepted_culture = ghadam
+		        add_accepted_culture = sokna
+		        add_accepted_culture = nafusi
+		        add_accepted_culture = riffian
+		        add_accepted_culture = foqaha
+		        add_accepted_culture = tmessa
+		        add_accepted_culture = tetserret
+		        add_accepted_culture = kara
+                add_accepted_culture = tuareg
+                add_accepted_culture = maures
+                add_accepted_culture = assyrian
+                add_accepted_culture = syriac
+                research_points = 15000
+            }
+			set_global_flag = aru_is_real
+        }
+        ai_will_do = { factor = 1 modifier = { factor = 0 badboy = 0.4 } }
+    }
+
     revoke_kurdish_autonomy = {
         picture = old_kurdistan_map
         potential = {
@@ -1449,64 +1523,33 @@ political_decisions = {
 					}
 				}
             }
-            random_owned = {
-                limit = {
-                    BRT = { exists = no }
-                }
-                BRT = { all_core = { remove_core = BRT } }
-            }
-            random_owned = {
-                limit = {
-                    OCC = { exists = no }
-                }
-                OCC = { all_core = { remove_core = OCC } }
-            }
-            random_owned = {
-                limit = {
-                    ARP = { exists = no }
-                }
-                ARP = { all_core = { remove_core = ARP } }
-            }
-            random_owned = {
-                limit = {
-                    PRO = { exists = no }
-                }
-                PRO = { all_core = { remove_core = PRO } }
-            }
-            random_owned = {
-                limit = {
-                    WLL = { exists = no }
-                }
-                owner = {
-					any_owned = {
-						limit = {
-							is_core = WLL
-						}
-						remove_core = WLL
-					}
-				}
-            }
-            random_owned = {
-                limit = {
-                    SWI = { exists = no }
-                }
-                ARP = { all_core = { remove_core = SWI } }
-            }
-            any_country = {
+            random_country = {
                 limit = {
                     tag = LUX
-                    exists = yes
-                    vassal_of = THIS
+                    exists = no
+                    capital_scope = { is_core = GER is_core = THIS }
+                }
+                primary_culture = french
+            }
+            random_country = {
+                limit = {
+                    tag = RHI
+					exists = no
+					capital_scope = { is_core = GER is_core = THIS }
                 }
                 primary_culture = french
             }
             any_country = {
                 limit = {
-                    tag = RHI
-                    exists = yes
-                    vassal_of = THIS
+                    OR = {
+						tag = OCC
+						tag = ARP
+						tag = PRO
+						tag = BRT
+						tag = WLL
+					}
                 }
-                primary_culture = french
+                add_accepted_culture = french
             }
 			set_global_flag = pain_occitan
         }
@@ -2360,7 +2403,8 @@ political_decisions = {
                 add_core = GCF
             }
             GER = { all_core = { add_core = GCF } }
-            RHI = { all_core = { add_core = GCF } }
+            RHI = { primary_culture = north_german all_core = { add_core = GCF } }
+            LUX = { primary_culture = north_german all_core = { add_core = GCF } }
             PRU = { all_core = { add_core = GCF } }
             GCF = { all_core = { remove_core = GER } }
             change_tag = GCF
@@ -2480,7 +2524,6 @@ political_decisions = {
                 }
                 country_event = 72752
             }
-			LUX = { all_core = { add_core = GCF } }
 			ALS = { all_core = { add_core = GCF } }
 			381 = { add_core = GCF }
         }
@@ -5426,39 +5469,22 @@ political_decisions = {
 
         effect = {
             set_country_flag = claim_greater_albania
-            826 = { #Kerkyra
-                add_core = ALB
-            }
-			2577 = { #Taslidja
-                add_core = ALB
-            }
-			804 = { #Yani Pazar
-                add_core = ALB
-            }
-			3346 = { #Ürgüp
-                add_core = ALB
-            }
-			798 = { #Nis
-                add_core = ALB
-            }
-			799 = { #Leskovce
-                add_core = ALB
-            }
-			3291 = { #Kumanova
-                add_core = ALB
-            }
-			806 = { #Skopje
-                add_core = ALB
-            }
+            826 = { add_core = ALB } #Kerkyra
+			2577 = { add_core = ALB } #Taslidja
+			804 = { add_core = ALB } #Yani Pazar
+			3346 = { add_core = ALB } #Urgup
+			798 = { add_core = ALB } #Nis
+			799 = { add_core = ALB } #Leskovce
+			3291 = { add_core = ALB } #Kumanova
+			806 = { add_core = ALB } #Skopje
+            random_owned = { limit = { owner = { has_country_flag = yanina_claim } } 834 = { add_core = ALB } }
 			add_accepted_culture = arvanite
 			add_accepted_culture = tosk
 			add_accepted_culture = arbanasi
 			badboy = 6
         }
 
-        ai_will_do = {
-            factor = 1
-        }
+        ai_will_do = { factor = 1 modifier = { factor = 0 badboy = 0.76 } }
     }
 	gadsden_purchase = {
     picture = gadsden
@@ -8310,7 +8336,6 @@ political_decisions = {
 			war = no
 			is_disarmed = no
 			is_vassal = no
-			civilized = no
 		}
 
 		effect = {
@@ -8807,8 +8832,8 @@ political_decisions = {
 		allow = {
 			OR = {
 				AND = {
-					OR = { 
-						tag = SRD 
+					OR = {
+						tag = SRD
 						tag = CRS
 					}
 					relation = { who = PAP value = 150 }
@@ -9131,4 +9156,170 @@ political_decisions = {
             add_accepted_culture = griqua
         }
     }
+
+	create_romania_2 = {
+		alert = yes
+		picture = create_romania
+		potential = {
+			OR = {
+				tag = SIE
+				tag = BKV
+			}
+			is_vassal = no
+			ROM = { exists = no }
+		}
+
+		allow = {
+			nationalism_n_imperialism = 1
+			is_vassal = no
+			NOT = {
+				government = colonial_company
+				government = colonial_company_2
+				government = colonial_company_3
+				government = colonial_company_4
+			}
+			OR = {
+				SIE = {
+					tag = THIS
+					owns = 657
+					664 = {
+						owner = {
+							OR = {
+								in_sphere = THIS
+								vassal_of = THIS
+								tag = THIS
+							}
+						}
+					}
+					670 = {
+						owner = {
+							OR = {
+								in_sphere = THIS
+								vassal_of = THIS
+								tag = THIS
+							}
+						}
+					}
+				}
+				BKV = {
+					tag = THIS
+					owns = 662
+					664 = {
+						owner = {
+							OR = {
+								in_sphere = THIS
+								vassal_of = THIS
+								tag = THIS
+							}
+						}
+					}
+					670 = {
+						owner = {
+							OR = {
+								in_sphere = THIS
+								vassal_of = THIS
+								tag = THIS
+							}
+						}
+					}
+				}
+			}
+		}
+
+		effect = {
+			prestige = 20
+			all_core = { add_core = ROM }
+			change_tag = ROM
+			any_country = {
+				limit = {
+					OR = {
+						in_sphere = THIS
+						vassal_of = THIS
+					}
+					any_owned_province = {
+						is_core = ROM
+					}
+				}
+				any_owned = {
+					limit = {
+						is_core = ROM
+					}
+					secede_province = THIS
+				}
+			}
+			WAL = {
+				limit = {
+					NOT = { tag = THIS }
+					OR = {
+						in_sphere = THIS
+						vassal_of = THIS
+					}
+				}
+				all_core = {
+					limit = {
+						NOT = { owned_by = RUS }
+					}
+					remove_core = WAL
+				}
+				annex_to = THIS
+			}
+			MOL = {
+				limit = {
+					NOT = { tag = THIS }
+					OR = {
+						in_sphere = THIS
+						vassal_of = THIS
+					}
+				}
+				all_core = {
+					limit = {
+						NOT = { owned_by = RUS }
+					}
+					remove_core = MOL
+				}
+				annex_to = THIS
+			}
+			SIE = {
+				limit = {
+					NOT = { tag = THIS }
+					OR = {
+						in_sphere = THIS
+						vassal_of = THIS
+					}
+				}
+				all_core = {
+					limit = {
+						NOT = { owned_by = RUS }
+					}
+					remove_core = SIE
+				}
+				annex_to = THIS
+			}
+			BKV = {
+				limit = {
+					NOT = { tag = THIS }
+					OR = {
+						in_sphere = THIS
+						vassal_of = THIS
+					}
+				}
+				all_core = {
+					limit = {
+						NOT = { owned_by = RUS }
+					}
+					remove_core = BKV
+				}
+				annex_to = THIS
+			}
+			add_accepted_culture = vlach
+			remove_accepted_culture = hungarian
+			remove_accepted_culture = north_german
+			remove_accepted_culture = south_german
+			remove_accepted_culture = ukrainian
+			remove_accepted_culture = csangos
+			remove_accepted_culture = szekler
+			remove_accepted_culture = mezoseg
+			remove_accepted_culture = transylvania_german
+		}
+	}
 }

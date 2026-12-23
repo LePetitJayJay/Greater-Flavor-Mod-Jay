@@ -2276,13 +2276,10 @@ country_event = {
 	trigger = {
 		tag = RUS
 		has_country_flag = rj_war_victor
-		MCK = { 
-			OR = {
-				all_core = { owned_by = THIS }
-				vassal_of = RUS
-			}
-		}
+		MCK = { OR = { all_core = { owned_by = THIS } AND = { ai = yes vassal_of = RUS } } }
 	}
+
+    immediate = { set_country_flag = far_east_safe }
 	
 	option = {
 		name = "This can only be good for Russia! §GLose 2.5 infamy§W"
@@ -2306,6 +2303,41 @@ country_event = {
 		1613 = { add_core = THIS add_core = GUK }
 		4173 = { add_core = THIS add_core = GUK }
 		ai_chance = { factor = 3 }
+	}
+}
+
+country_event = {
+	id = 600384
+	title = "The Viceroyalty of the Far East"
+	desc = "EVTDESC600384"
+	picture = "okhotsk"
+	
+	mean_time_to_happen = { months = 3 }
+	
+	fire_only_once = yes
+	
+	trigger = {
+		tag = RUS
+		has_country_flag = far_east_safe
+		KAM = { OR = { all_core = { owned_by = THIS } AND = { ai = yes vassal_of = RUS } } }
+	}
+	
+	option = {
+		name = "This can only be good for Russia! §GLose 2.5 infamy§W"
+		badboy = -2.5
+		inherit = KAM
+		1481 = { add_core = KAM }
+		any_owned = { limit = { OR = { is_core = KAM is_core = GUK region = JAP_1086 region = JAP_1088 } NOT = { is_core = BRY } } add_core = KAM secede_province = KAM }
+		create_vassal = KAM
+        create_alliance = KAM
+		KAM = { government = colonial_company add_accepted_culture = russian set_country_flag = russian_accepted }
+		diplomatic_influence = { who = KAM value = 400 }
+		ai_chance = { factor = 1 }
+	}
+	
+	option = {
+		name = "Why? So we have to abolish it again?"
+		ai_chance = { factor = 9 }
 	}
 }
 
@@ -2354,10 +2386,7 @@ province_event = {
     trigger = {
         year = 1840
         is_core = GEO
-        OR = {
-            average_consciousness = 4
-            average_militancy = 2
-        }
+        OR = { average_consciousness = 4 average_militancy = 2 }
         NOT = { owner = { tag = TUR } }
         NOT = { year = 1860 }
     }
@@ -5246,7 +5275,7 @@ country_event = {
     mean_time_to_happen = { months = 6 }
 	
 	option = {
-		name = "Hunt them! Burn their villages! Put an end their way of life! §RGain 2 infamy"
+		name = "Hunt them! Burn their villages! Put an end their way of life! §RGain 2 infamy§W"
 		badboy = 2
         remove_accepted_culture = cossack
         any_owned = { 
@@ -5255,8 +5284,121 @@ country_event = {
         }
         DON = { all_core = { add_core = RUS remove_core = DON } }
         BRY = { remove_accepted_culture = cossack }
+        SIB = { remove_accepted_culture = cossack }
         any_pop = { limit = { has_pop_culture = cossack location = { region = RUS_1048 } has_pop_type = aristocrats } move_pop = 809 }
         any_pop = { limit = { has_pop_culture = cossack } militancy = 9 consciousness = 9 reduce_pop = 0.80 }
 		ai_chance = { factor = 1 }
+	}
+}
+
+country_event = {
+	id = 801139
+	title = "To Patriots of Siberia"
+	desc = "EVTDESC801139"
+	picture = "siberian_writers"
+	fire_only_once = yes
+
+    trigger = {
+        year = 1865
+        tag = RUS
+        war = no
+        month = 4
+        NOT = { centralization = federalism }
+        1064 = { owned_by = RUS }
+    }
+
+    mean_time_to_happen = { days = 18 }
+	
+	option = {
+		name = "Investigate it and exile those responsible for the proclamation!"
+        plurality = -2.5
+        any_pop = { limit = { pop_type = clergymen location = { OR = { is_core = SIB is_core = URA is_core = KAM is_core = YAK } } } consciousness = 5 militancy = 5 reduce_pop = 0.9 }
+		any_pop = { limit = { location = { OR = { is_core = SIB is_core = URA is_core = KAM is_core = YAK } } } consciousness = 1 militancy = 1 dominant_issue = { factor = 0.05 value = federalism } }
+        ai_chance = { factor = 1 }
+	}
+	
+	option = {
+		name = "Those writings are harmless. Do not waste our time looking into it."
+        set_country_flag = hide_tooltip
+        plurality = 5
+        random_owned = { limit = { owner = { has_country_flag = hide_tooltip } } owner = { country_event = { id = 801139 days = 720 } } }
+		any_pop = { limit = { location = { OR = { is_core = SIB is_core = URA is_core = KAM is_core = YAK } } } consciousness = 3 militancy = 3 dominant_issue = { factor = 0.15 value = federalism } }
+        ai_chance = { factor = 0 }
+	}
+	
+	option = {
+		name = "They are right, Siberia needs autonomy! §GLose 5 infamy§W"
+		badboy = -5
+        plurality = 10
+        RUS_1065 = { add_core = SIB }
+		RUS_1064 = { add_core = SIB }
+		1060 = { add_core = SIB }
+		1059 = { add_core = SIB }
+		1058 = { add_core = SIB }
+		2685 = { add_core = SIB }
+        2614 = { add_core = SIB }
+        RUS_1079 = { add_core = SIB }
+        RUS_1075 = { add_core = SIB }
+        RUS_1071 = { add_core = SIB }
+        any_owned = { limit = { is_core = SIB } secede_province = SIB }
+        create_vassal = SIB
+        create_alliance = SIB
+        diplomatic_influence = { who = SIB value = 400 }
+        any_owned = { limit = { is_core = SIB } secede_province = SIB }
+        SIB = { plurality = 30 }
+        ai_chance = { factor = 0 }
+	}
+}
+
+country_event = {
+	id = 801140
+	title = "Siberian Cadet Revolt"
+	desc = "EVTDESC801140"
+	picture = "siberian_cossacks"
+	is_triggered_only = yes
+	
+	option = {
+		name = "They will pay for this! §RDeclares war on Siberia!§"
+        1064 = { add_core = SIB }
+        any_owned = { limit = { is_core = SIB } secede_province = SIB }
+        RUS_1079 = { add_core = SIB }
+        RUS_1075 = { add_core = SIB }
+        RUS_1071 = { add_core = SIB }
+        RUS_1065 = { add_core = SIB }
+		RUS_1064 = { add_core = SIB }
+		1060 = { add_core = SIB }
+		1059 = { add_core = SIB }
+		1058 = { add_core = SIB }
+		2685 = { add_core = SIB }
+        2614 = { add_core = SIB }
+        RUS_1079 = { add_core = SIB }
+        RUS_1075 = { add_core = SIB }
+        RUS_1071 = { add_core = SIB }
+        war = { target = SIB attacker_goal = { casus_belli = conquest_any } }
+        SIB = { government = democracy add_country_modifier = { name = fanatic_army duration = 720 } plurality = 30 political_reform = wealth_voting political_reform = gerrymandering political_reform = appointed }
+        ai_chance = { factor = 1 }
+	}
+	
+	option = {
+		name = "For Siberia and its people! §BPlay as Siberia!§W"
+        1064 = { add_core = SIB }
+        any_owned = { limit = { is_core = SIB } secede_province = SIB }
+        RUS_1079 = { add_core = SIB }
+        RUS_1075 = { add_core = SIB }
+        RUS_1071 = { add_core = SIB }
+        RUS_1065 = { add_core = SIB }
+		RUS_1064 = { add_core = SIB }
+		1060 = { add_core = SIB }
+		1059 = { add_core = SIB }
+		1058 = { add_core = SIB }
+		2685 = { add_core = SIB }
+        2614 = { add_core = SIB }
+        RUS_1079 = { add_core = SIB }
+        RUS_1075 = { add_core = SIB }
+        RUS_1071 = { add_core = SIB }
+        war = { target = SIB attacker_goal = { casus_belli = conquest_any } }
+        SIB = { government = democracy add_country_modifier = { name = fanatic_army duration = 720 } plurality = 30 political_reform = wealth_voting political_reform = gerrymandering political_reform = appointed }
+        change_tag_no_core_switch = SIB
+        ai_chance = { factor = 0 }
 	}
 }

@@ -2645,5 +2645,578 @@ political_decisions = {
 		}
 	}
 
+	activate_disunited_austria = {
+		picture = metternich_nightmare
+		potential = {
+			ai = no
+			tag = AUS
+			NOT = { has_country_flag = viewing_disunited_austria }
+			NOT = { year = 1837 }
+		}
 
+		allow = { }
+
+		effect = {
+			set_country_flag = viewing_disunited_austria
+		}
+	}
+
+	deactivate_disunited_austria = {
+		picture = metternich_nightmare
+		potential = {
+			ai = no
+			has_country_flag = viewing_disunited_austria
+			tag = AUS
+			NOT = { year = 1837 }
+		}
+
+		allow = { }
+
+		effect = {
+			clr_country_flag = viewing_disunited_austria
+
+		}
+	}
+	
+	disunited_austria_full_crownlands = {
+		picture = metternich_nightmare
+		potential = {
+			ai = no
+			has_country_flag = viewing_disunited_austria
+			any_owned_province = {
+				OR = { 
+					is_core = HUN
+					is_core = BOH
+					is_core = GLM
+					is_core = LOM
+				}
+			}
+			OR = {
+                AND = {
+                    has_global_flag = eighteenthirty_startdate
+                    NOT = { year = 1831 }
+                }
+                AND = {
+                    NOT = { has_global_flag = eighteenthirty_startdate }
+                    NOT = { year = 1837 }
+                }
+            }
+		}
+
+		allow = { }
+
+		effect = {
+			prestige = -60 #no empire for you
+			government = absolute_monarchy #back to archduchy, no free CBs
+			
+			#Hungary, Croatia, Transylvania
+			any_owned = {
+				limit = {
+					is_core = HUN
+				}
+				remove_core = AUS
+			}
+			release = HUN
+			HUN = {
+				release_vassal = CRO
+				release_vassal = SIE
+			}
+			CRO = { government = colonial_company }
+			SIE = { government = absolute_monarchy }
+			3289 = { secede_province = THIS secede_province = HUN }
+			3283 = { secede_province = THIS secede_province = HUN }
+			778 = { secede_province = THIS secede_province = HUN }
+			#Return Partium
+			3331 = { secede_province = THIS secede_province = HUN }
+			792 = { secede_province = THIS secede_province = HUN }
+			652 = { secede_province = THIS secede_province = HUN }
+			653 = { secede_province = THIS secede_province = HUN }
+			647 = { secede_province = THIS secede_province = HUN }
+			651 = { secede_province = THIS secede_province = HUN }
+			3422 = { secede_province = THIS secede_province = HUN }
+			
+			#Dalmatia
+			any_owned = {
+				limit = {
+					is_core = DLM
+				}
+				remove_core = AUS
+			}
+			release = DLM
+			
+			#Bohemia
+			any_owned = {
+				limit = {
+					is_core = BOH
+				}
+				remove_core = AUS
+			}
+			release = BOH
+			
+			#Galicia-Lodomeria
+			any_owned = {
+				limit = {
+					is_core = GLM
+				}
+				remove_core = AUS
+			}
+			release = GLM
+			
+			#Lombardy-Venice
+			any_owned = {
+				limit = {
+					is_core = LOM
+				}
+				remove_core = AUS
+			}
+			release = LOM
+			LOM = { government = absolute_empire }
+			
+			#Illyria
+			any_land_province = {
+				limit = {
+					OR = { 
+						is_core = SLO
+						is_core = FIU
+					}
+				}
+				remove_core = AUS
+			}
+			any_land_province = {
+				limit = {
+					is_core = FIU
+				}
+				add_core = SLO
+			}
+			618 = { add_core = SLO }
+			release = SLO
+			SLO = { government = absolute_empire }
+			3370 = { add_core = AUS secede_province = AUS }
+			767 = { add_core = AUS secede_province = AUS }
+			
+			#Add truces
+			war = {
+				target = HUN
+				attacker_goal = { casus_belli = test_end_war }
+				call_ally = no
+			}
+			war = {
+				target = BOH
+				attacker_goal = { casus_belli = test_end_war }
+				call_ally = no
+			}
+			war = {
+				target = GLM
+				attacker_goal = { casus_belli = test_end_war }
+				call_ally = no
+			}
+			war = {
+				target = LOM
+				attacker_goal = { casus_belli = test_end_war }
+				call_ally = no
+			}
+			war = {
+				target = SLO
+				attacker_goal = { casus_belli = test_end_war }
+				call_ally = no
+			}
+			war = {
+				target = DLM
+				attacker_goal = { casus_belli = test_end_war }
+				call_ally = no
+			}
+		}
+	}
+	
+	disunited_austria_full_nations = {
+		picture = metternich_nightmare
+		potential = {
+			ai = no
+			has_country_flag = viewing_disunited_austria
+			any_owned_province = {
+				OR = { 
+					is_core = HUN
+					is_core = BOH
+					is_core = GLM
+					is_core = LOM
+				}
+			}
+			OR = {
+                AND = {
+                    has_global_flag = eighteenthirty_startdate
+                    NOT = { year = 1831 }
+                }
+                AND = {
+                    NOT = { has_global_flag = eighteenthirty_startdate }
+                    NOT = { year = 1837 }
+                }
+            }
+		}
+
+		allow = { }
+
+		effect = {
+			prestige = -60 #no empire for you
+			government = absolute_monarchy #back to archduchy, no free CBs
+			
+			any_owned = {
+				limit = {
+					is_core = BKV
+				}
+				remove_core = AUS
+			}
+			release = BKV
+			
+			any_owned = {
+				limit = {
+					is_core = RUT
+				}
+				remove_core = AUS
+			}
+			release = RUT
+			
+			any_owned = {
+				limit = {
+					is_core = GLM
+				}
+				remove_core = AUS
+			}
+			release = GLM
+			
+			any_owned = {
+				limit = {
+					is_core = SLS
+				}
+				remove_core = AUS
+			}
+			release = SLS
+			
+			any_owned = {
+				limit = {
+					is_core = MRV
+				}
+				remove_core = AUS
+			}
+			release = MRV
+			
+			any_owned = {
+				limit = {
+					is_core = BOH
+				}
+				remove_core = AUS
+			}
+			release = BOH
+			
+			any_owned = {
+				limit = {
+					is_core = SLV
+				}
+				remove_core = AUS
+			}
+			release = SLV
+			
+			any_owned = {
+				limit = {
+					is_core = BAN
+				}
+				remove_core = AUS
+			}
+			release = BAN
+			
+			any_owned = {
+				limit = {
+					is_core = SIE
+				}
+				remove_core = AUS
+			}
+			release = SIE
+			
+			any_owned = {
+				limit = {
+					is_core = FIU
+				}
+				remove_core = AUS
+			}
+			release = FIU
+			
+			any_owned = {
+				limit = {
+					is_core = DLM
+				}
+				remove_core = AUS
+			}
+			release = DLM
+			
+			any_owned = {
+				limit = {
+					is_core = CRO
+				}
+				remove_core = AUS
+			}
+			release = CRO
+			
+			any_owned = {
+				limit = {
+					is_core = SLO
+				}
+				remove_core = AUS
+			}
+			release = SLO
+			
+			any_owned = {
+				limit = {
+					is_core = HUN
+				}
+				remove_core = AUS
+			}
+			release = HUN
+			
+			any_owned = {
+				limit = {
+					is_core = VEN
+				}
+				remove_core = AUS
+				remove_core = LOM
+			}
+			release = VEN
+			
+			any_owned = {
+				limit = {
+					is_core = LOM
+				}
+				remove_core = AUS
+			}
+			release = LOM
+			LOM = { government = absolute_monarchy }
+			
+			any_owned = {
+				limit = {
+					is_core = TST
+				}
+				remove_core = AUS
+			}
+			release = TST
+			
+			
+			#Add truces
+			war = {
+				target = BKV
+				attacker_goal = { casus_belli = test_end_war }
+				call_ally = no
+			}
+			war = {
+				target = RUT
+				attacker_goal = { casus_belli = test_end_war }
+				call_ally = no
+			}
+			war = {
+				target = GLM
+				attacker_goal = { casus_belli = test_end_war }
+				call_ally = no
+			}
+			war = {
+				target = SLS
+				attacker_goal = { casus_belli = test_end_war }
+				call_ally = no
+			}
+			war = {
+				target = MRV
+				attacker_goal = { casus_belli = test_end_war }
+				call_ally = no
+			}
+			war = {
+				target = BOH
+				attacker_goal = { casus_belli = test_end_war }
+				call_ally = no
+			}
+			war = {
+				target = SLV
+				attacker_goal = { casus_belli = test_end_war }
+				call_ally = no
+			}
+			war = {
+				target = HUN
+				attacker_goal = { casus_belli = test_end_war }
+				call_ally = no
+			}
+			war = {
+				target = SIE
+				attacker_goal = { casus_belli = test_end_war }
+				call_ally = no
+			}
+			war = {
+				target = BAN
+				attacker_goal = { casus_belli = test_end_war }
+				call_ally = no
+			}
+			war = {
+				target = CRO
+				attacker_goal = { casus_belli = test_end_war }
+				call_ally = no
+			}
+			war = {
+				target = SLO
+				attacker_goal = { casus_belli = test_end_war }
+				call_ally = no
+			}
+			war = {
+				target = DLM
+				attacker_goal = { casus_belli = test_end_war }
+				call_ally = no
+			}
+			war = {
+				target = FIU
+				attacker_goal = { casus_belli = test_end_war }
+				call_ally = no
+			}
+			war = {
+				target = TST
+				attacker_goal = { casus_belli = test_end_war }
+				call_ally = no
+			}
+			war = {
+				target = VEN
+				attacker_goal = { casus_belli = test_end_war }
+				call_ally = no
+			}
+			war = {
+				target = LOM
+				attacker_goal = { casus_belli = test_end_war }
+				call_ally = no
+			}
+			RUT = {
+				war = {
+					target = BKV
+					attacker_goal = { casus_belli = test_end_war }
+					call_ally = no
+				}
+			}
+			GLM = {
+				war = {
+					target = RUT
+					attacker_goal = { casus_belli = test_end_war }
+					call_ally = no
+				}
+			}
+			GLM = {
+				war = {
+					target = BKV
+					attacker_goal = { casus_belli = test_end_war }
+					call_ally = no
+				}
+			}
+			GLM = {
+				war = {
+					target = SLS
+					attacker_goal = { casus_belli = test_end_war }
+					call_ally = no
+				}
+			}
+			MRV = {
+				war = {
+					target = SLS
+					attacker_goal = { casus_belli = test_end_war }
+					call_ally = no
+				}
+			}
+			BOH = {
+				war = {
+					target = SLS
+					attacker_goal = { casus_belli = test_end_war }
+					call_ally = no
+				}
+			}
+			BOH = {
+				war = {
+					target = MRV
+					attacker_goal = { casus_belli = test_end_war }
+					call_ally = no
+				}
+			}
+			HUN = {
+				war = {
+					target = SLV
+					attacker_goal = { casus_belli = test_end_war }
+					call_ally = no
+				}
+			}
+			HUN = {
+				war = {
+					target = SLO
+					attacker_goal = { casus_belli = test_end_war }
+					call_ally = no
+				}
+			}
+			HUN = {
+				war = {
+					target = CRO
+					attacker_goal = { casus_belli = test_end_war }
+					call_ally = no
+				}
+			}
+			HUN = {
+				war = {
+					target = SIE
+					attacker_goal = { casus_belli = test_end_war }
+					call_ally = no
+				}
+			}
+			HUN = {
+				war = {
+					target = RUT
+					attacker_goal = { casus_belli = test_end_war }
+					call_ally = no
+				}
+			}
+			HUN = {
+				war = {
+					target = BAN
+					attacker_goal = { casus_belli = test_end_war }
+					call_ally = no
+				}
+			}
+			SIE = {
+				war = {
+					target = BAN
+					attacker_goal = { casus_belli = test_end_war }
+					call_ally = no
+				}
+			}
+			CRO = {
+				war = {
+					target = DLM
+					attacker_goal = { casus_belli = test_end_war }
+					call_ally = no
+				}
+			}
+			CRO = {
+				war = {
+					target = FIU
+					attacker_goal = { casus_belli = test_end_war }
+					call_ally = no
+				}
+			}
+			VEN = {
+				war = {
+					target = FIU
+					attacker_goal = { casus_belli = test_end_war }
+					call_ally = no
+				}
+			}
+			VEN = {
+				war = {
+					target = DLM
+					attacker_goal = { casus_belli = test_end_war }
+					call_ally = no
+				}
+			}
+			SLO = {
+				war = {
+					target = FIU
+					attacker_goal = { casus_belli = test_end_war }
+					call_ally = no
+				}
+			}
+		}
+	}
 }

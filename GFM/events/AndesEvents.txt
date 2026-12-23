@@ -174,12 +174,13 @@ country_event = {
     option = {
         name = "Peru is such a mess. We have no choice but to compromise with Orbegoso."
         set_country_flag = the_confederation_is_legitime
+		clr_country_flag = received_military_aid
 		plurality = 5
         prestige = -5
 		political_reform = confederalism
-		set_country_flag = stay_confederalist
 		PEU = { all_core = { add_core = PBC } country_event = 600340 }
 		SPU = { all_core = { add_core = PBC } country_event = 600341 }
+		IQC = { all_core = { add_core = PBC } country_event = 600340 }
         BOL = { all_core = { add_core = PBC } }
 		random_owned = { limit = { owner = { has_country_flag = the_confederation_is_legitime } } owner = { country_event = { id = 600342 days = 15 } } }
 		ai_chance = { factor = 3 }
@@ -187,11 +188,14 @@ country_event = {
     
     option = {
         name = "Santa Cruz can't trust Orbegoso after his betrayal. It is time to pacify Peru."
+        set_country_flag = the_confederation_is_legitime
         set_country_flag = pbc_united
+		clr_country_flag = received_military_aid
         prestige = 5
 		political_reform = unitary
 		PEU = { all_core = { add_core = PBC } country_event = 600344 }
 		SPU = { all_core = { add_core = PBC } country_event = 600344 }
+		IQC = { all_core = { add_core = PBC } country_event = 600344 }
         BOL = { all_core = { add_core = PBC } }
 		ai_chance = { factor = 1 }
     }
@@ -237,7 +241,7 @@ country_event = {
     title = "The Bolivian Opposition"
     desc = "EVTDESC600342"
     is_triggered_only = yes
-    picture = "arica"
+    picture = "bolivian_countryside"
     
     option = {
         name = "A set of reforms is necessary to placate the Bolivians..."
@@ -276,7 +280,7 @@ country_event = {
     title = "Bolivia Revolts!"
     desc = "EVTDESC600343"
     is_triggered_only = yes
-    picture = "rosistas"
+    picture = "bolivian_countryside"
     
     option = {
         name = "To hell! We will crush the Bolivian rebels!"
@@ -317,6 +321,7 @@ country_event = {
         name = "We won't go down without a fight!"
 		prestige = 5
         FROM = {
+			release_vassal = THIS
 			war = {
 				target = THIS
 				attacker_goal = { casus_belli = conquest_any }
@@ -332,6 +337,179 @@ country_event = {
 		any_pop = { militancy = 4 consciousness = 2 }
 		annex_to = PBC
 		ai_chance = { factor = 1 modifier = { factor = 0 tag = PEU } }
+    }
+
+}
+
+country_event = {
+    id = 600348
+    title = "The Death of Andres Santa Cruz"
+    desc = "EVTDESC600348"
+    fire_only_once = yes
+    picture = "santa_cruz_old"
+    
+    mean_time_to_happen = { days = 12 }
+    
+    trigger = {
+		year = 1865
+		tag = PBC
+		has_country_flag = the_confederation_is_legitime
+		month = 9
+    }
+    
+    option = {
+        name = "What now?"
+		set_country_flag = santa_cryz_is_dead
+		any_pop = { consciousness = 1 }
+		random_owned = { 
+			limit = { owner = { OR = { government = presidential_dictatorship has_country_flag = monarchy_government } } } 
+			owner = { set_country_flag = kys }
+		}
+		random_owned = { limit = { owner = { has_country_flag = kys } is_core = ECU ECU = { exists = no } ECM = { exists = no } } owner = { country_event = { id = 600361 days = 4 } } }
+		random_owned = { limit = { owner = { has_country_flag = kys } is_core = PEU PEU = { exists = no } } owner = { country_event = { id = 600349 days = 7 } } }
+		random_owned = { limit = { owner = { has_country_flag = kys } is_core = BOL BOL = { exists = no } } owner = { country_event = { id = 600359 days = 10 } } }
+		random_owned = { limit = { owner = { has_country_flag = kys } is_core = CHL CHL = { exists = no } } owner = { country_event = { id = 600360 days = 14 } } }
+		clr_country_flag = kys
+		ai_chance = { factor = 1 } 
+    }
+
+}
+
+country_event = {
+    id = 600349
+    title = "The Restoration War"
+    desc = "EVTDESC600349"
+    fire_only_once = yes
+    picture = "lima_plaza"
+    
+    option = {
+        name = "To hell! We will crush the Peruvian rebels!"
+		prestige = -5
+		any_owned = { limit = { is_core = PEU NOT = { is_core = SPU } } secede_province = PEU }
+		war = {
+            target = PEU
+            attacker_goal = { casus_belli = conquest_any }
+        	defender_goal = { casus_belli = acquire_all_cores }
+        }
+		ai_chance = { factor = 1 }
+    }
+    
+    option = {
+        name = "Peru has suffered long enough under the Confederation! §BPlay as Peru§!"
+		prestige = -5
+		any_owned = { limit = { is_core = PEU NOT = { is_core = SPU } } secede_province = PEU }
+		war = {
+            target = PEU
+            attacker_goal = { casus_belli = conquest_any }
+        	defender_goal = { casus_belli = acquire_all_cores }
+        }
+		change_tag_no_core_switch = BOL
+		ai_chance = { factor = 0 }
+    }
+
+}
+
+country_event = {
+    id = 600359
+    title = "Bolivia Revolts!"
+    desc = "EVTDESC600359"
+    is_triggered_only = yes
+    picture = "rosistas"
+    
+    option = {
+        name = "To hell! We will crush the Bolivian rebels!"
+		prestige = -5
+		any_owned = { limit = { is_core = BOL NOT = { province_id = 2130 province_id = 4006 province_id = 4091 province_id = 2293 province_id = 2319 } } secede_province = BOL }
+		war = {
+            target = BOL
+            attacker_goal = { casus_belli = conquest_any }
+        	defender_goal = { casus_belli = acquire_all_cores }
+        }
+
+		ai_chance = { factor = 1 }
+    }
+    
+    option = {
+        name = "Bolivia frees itself from the shackles of the Confederation! §BPlay as Bolivia§!"
+		prestige = -5
+		any_owned = { limit = { is_core = BOL NOT = { province_id = 2130 province_id = 4006 province_id = 4091 province_id = 2293 province_id = 2319 } } secede_province = BOL }
+		war = {
+            target = BOL
+            attacker_goal = { casus_belli = conquest_any }
+        	defender_goal = { casus_belli = acquire_all_cores }
+        }
+		change_tag_no_core_switch = BOL
+		ai_chance = { factor = 0 }
+    }
+
+}
+
+country_event = {
+    id = 600360
+    title = "Santiago Takes Up Arms!"
+    desc = "EVTDESC600360"
+    is_triggered_only = yes
+    picture = "arequipa"
+    
+    option = {
+        name = "To hell! We will crush the Chilean rebels!"
+		prestige = -5
+		any_owned = { limit = { is_core = CHL } secede_province = CHL }
+		war = {
+            target = CHL
+            attacker_goal = { casus_belli = conquest_any }
+        	defender_goal = { casus_belli = status_quo }
+        }
+
+		ai_chance = { factor = 1 }
+    }
+    
+    option = {
+        name = "Chile will be free or else! §BPlay as Chile§!"
+		prestige = -5
+		any_owned = { limit = { is_core = CHL } secede_province = CHL }
+		war = {
+            target = CHL
+            attacker_goal = { casus_belli = conquest_any }
+        	defender_goal = { casus_belli = status_quo }
+        }
+		change_tag_no_core_switch = CHL
+		ai_chance = { factor = 0 }
+    }
+
+}
+
+country_event = {
+    id = 600361
+    title = "Rebels Take Over Quito!"
+    desc = "EVTDESC600361"
+    is_triggered_only = yes
+    picture = "lima_religious"
+    
+    option = {
+        name = "To hell! We will crush the Ecuadorian rebels!"
+		prestige = -5
+		any_owned = { limit = { is_core = ECU NOT = { is_core = PEU } } secede_province = ECU }
+		war = {
+            target = ECU
+            attacker_goal = { casus_belli = conquest_any }
+        	defender_goal = { casus_belli = status_quo }
+        }
+
+		ai_chance = { factor = 1 }
+    }
+    
+    option = {
+        name = "Freedom awaits! §BPlay as Ecuador!"
+		prestige = -5
+		any_owned = { limit = { is_core = ECU NOT = { is_core = PEU } } secede_province = ECU }
+		war = {
+            target = ECU
+            attacker_goal = { casus_belli = conquest_any }
+        	defender_goal = { casus_belli = status_quo }
+        }
+		change_tag_no_core_switch = ECU
+		ai_chance = { factor = 0 }
     }
 
 }
@@ -354,7 +532,6 @@ country_event = {
         war = no
 		OR = {
 			has_country_flag = GCO_freedom
-			has_country_flag = GCO_tainted
 			has_global_flag = mosquera_colombia_full
 		}
 	}
@@ -388,7 +565,7 @@ country_event = {
     title = "Church Politics" 
     desc = "62004_desc"
     fire_only_once = yes
-    picture = "form_gran_colombia"
+    picture = "lima_religious"
 
     mean_time_to_happen = { months = 4 }
     
@@ -401,7 +578,6 @@ country_event = {
 		owns = 2279
 		OR = {
 			has_country_flag = GCO_freedom
-			has_country_flag = GCO_tainted
 			has_global_flag = mosquera_colombia_full
 		}
 		war = no

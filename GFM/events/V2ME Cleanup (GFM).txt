@@ -6986,6 +6986,9 @@ country_event = {
 					tag = ALD
 					tag = ULA
 					tag = TEX
+					tag = CUB
+					tag = DOM
+					tag = PRI
 				}
 				exists = yes
 			}
@@ -7344,6 +7347,7 @@ country_event = {
 					tag = BOH
 					tag = BRY
 					tag = TNT
+					tag = BUL
 				}
 				exists = yes
 			}
@@ -12113,7 +12117,7 @@ country_event = {
 				}
 			}
 		}
-		# Audax Validator "." Ignore_NEXT
+		# British Cuba
 		any_land_province = {
 			limit = {
 				# Audax Validator "." Ignore_NEXT
@@ -12132,7 +12136,7 @@ country_event = {
 				}
 			}
 		}
-		# Audax Validator "." Ignore_NEXT
+		# French Cuba
 		any_land_province = {
 			limit = {
 				# Audax Validator "." Ignore_NEXT
@@ -12151,7 +12155,7 @@ country_event = {
 				}
 			}
 		}
-		# Audax Validator "." Ignore_NEXT
+		# American Cuba
 		any_land_province = {
 			limit = {
 				# Audax Validator "." Ignore_NEXT
@@ -12171,7 +12175,26 @@ country_event = {
 				}
 			}
 		}
-		# Audax Validator "." Ignore_NEXT
+		# Spanish Cuba
+		any_land_province = {
+			limit = {
+				# Audax Validator "." Ignore_NEXT
+				province_id = 2209
+				owner = {
+					primary_culture = spanish
+					CUB = { exists = no }
+					NOT = { CUB = { government = colonial_company_4 } }
+				}
+			}
+			owner = {
+				CUB = {
+					government = colonial_company_4
+					add_accepted_culture = spanish
+					set_country_flag = spanish_accepted
+				}
+			}
+		}
+		# French Santo Domingo
 		any_land_province = {
 			limit = {
 				# Audax Validator "." Ignore_NEXT
@@ -12190,7 +12213,7 @@ country_event = {
 				}
 			}
 		}
-		# Audax Validator "." Ignore_NEXT
+		# Colombian Santo Domingo
 		any_land_province = {
 			limit = {
 				# Audax Validator "." Ignore_NEXT
@@ -12209,7 +12232,7 @@ country_event = {
 				}
 			}
 		}
-		# Audax Validator "." Ignore_NEXT
+		# American Santo Domingo
 		any_land_province = {
 			limit = {
 				# Audax Validator "." Ignore_NEXT
@@ -12226,6 +12249,25 @@ country_event = {
 					add_accepted_culture = yankee
 					add_accepted_culture = dixie
 					set_country_flag = american_accepted
+				}
+			}
+		}
+		# Spanish Santo Domingo
+		any_land_province = {
+			limit = {
+				# Audax Validator "." Ignore_NEXT
+				province_id = 2214
+				owner = {
+					primary_culture = spanish
+					DOM = { exists = no }
+					NOT = { DOM = { government = colonial_company_4 } }
+				}
+			}
+			owner = {
+				DOM = {
+					government = colonial_company_4
+					add_accepted_culture = spanish
+					set_country_flag = spanish_accepted
 				}
 			}
 		}
@@ -20000,7 +20042,7 @@ country_event = {
 				}
 			}
 		}
-		# Audax Validator "." Ignore_NEXT
+		# British Puerto Rico
 		any_land_province = {
 			limit = {
 				# Audax Validator "." Ignore_NEXT
@@ -20019,7 +20061,7 @@ country_event = {
 				}
 			}
 		}
-		# Audax Validator "." Ignore_NEXT
+		# French Puerto Rico
 		any_land_province = {
 			limit = {
 				# Audax Validator "." Ignore_NEXT
@@ -20038,7 +20080,7 @@ country_event = {
 				}
 			}
 		}
-		# Audax Validator "." Ignore_NEXT
+		# American Puerto Rico
 		any_land_province = {
 			limit = {
 				# Audax Validator "." Ignore_NEXT
@@ -20055,6 +20097,25 @@ country_event = {
 					add_accepted_culture = yankee
 					add_accepted_culture = dixie
 					set_country_flag = american_accepted
+				}
+			}
+		}
+		# Spanish Puerto Rico
+		any_land_province = {
+			limit = {
+				# Audax Validator "." Ignore_NEXT
+				province_id = 2222
+				owner = {
+					primary_culture = spanish
+					PRI = { exists = no }
+					NOT = { PRI = { government = colonial_company_4 } }
+				}
+			}
+			owner = {
+				PRI = {
+					government = colonial_company_4
+					add_accepted_culture = spanish
+					set_country_flag = spanish_accepted
 				}
 			}
 		}
@@ -22793,6 +22854,25 @@ country_event = {
 			owner = {
 				AWS = {
 					government = colonial_company_4
+					add_accepted_culture = russian
+					set_country_flag = russian_accepted
+				}
+			}
+		}
+		# Audax Validator "." Ignore_NEXT
+		any_land_province = {
+			limit = {
+				# Audax Validator "." Ignore_NEXT
+				province_id = 809
+				owner = {
+					primary_culture = russian
+					BUL = { exists = no }
+					NOT = { BUL = { government = colonial_company } }
+				}
+			}
+			owner = {
+				BUL = {
+					government = colonial_company
 					add_accepted_culture = russian
 					set_country_flag = russian_accepted
 				}
